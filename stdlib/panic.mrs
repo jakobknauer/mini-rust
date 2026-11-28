@@ -1,6 +1,8 @@
-fn exit(code: i32) -> !;
+fn abort() -> !;
+fn dprintf(fd: i32, format: *c_char, ...) -> i32;
 
 fn panic(msg: *c_char) -> ! {
-    printf(msg);
-    exit(1)
+    // Write to stderr via dprintf, which is unbuffered: abort() does not flush stdio buffers.
+    dprintf(2, "%s", msg);
+    abort()
 }
