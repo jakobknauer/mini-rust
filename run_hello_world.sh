@@ -5,7 +5,7 @@ cargo build
 ./target/debug/mini-rust --build-dir "examples/build" --crate "hello_world" -- "examples/hello_world.mrs" "stdlib/"*".mrs"
 
 # Compile LLVM IR to executable
-clang "examples/build/hello_world.ll" -o "examples/build/hello_world"
+clang-21 "examples/build/hello_world.ll" -o "examples/build/hello_world"
 
 # Run Hello World
 ./examples/build/hello_world

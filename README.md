@@ -39,7 +39,7 @@ cargo build
 ./target/debug/mini-rust --build-dir "examples/build" --crate "hello_world" -- "examples/hello_world.mrs" "stdlib/"*".mrs"
 
 # Compile LLVM IR to executable
-clang "examples/build/hello_world.ll" -o "examples/build/hello_world"
+clang-21 "examples/build/hello_world.ll" -o "examples/build/hello_world"
 
 # Run Hello World
 ./examples/build/hello_world
@@ -68,6 +68,15 @@ The compiler uses the following representations of the program:
 - [HLR](src/hlr.rs): Slightly more abstract representation of the program, where names are resolved and syntax desugaring has been performed. Serves as basis for typechecking; type information is stored externally.
 - [MLR](src/mlr.rs): Intermediate representation of the program, where all types are determined, all temporary values are made explicit, and all expressions are separated into Places, Values, and Operands.
 - [LLVM IR](https://llvm.org/docs/LangRef.html)
+
+
+## Testing
+
+End-to-end tests live in [tests/e2e.rs](tests/e2e.rs). Each test compiles a small program together with the stdlib,
+links it with `clang-21`, runs it, and checks its exit status, stdout and stderr.
+
+Run all tests with `cargo test`, or only the end-to-end tests with `cargo test --test e2e [filter]`.
+Build artifacts of each test are kept in `target/tmp/e2e/<test name>/`.
 
 
 ## Contributing
